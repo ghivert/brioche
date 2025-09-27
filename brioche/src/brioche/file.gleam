@@ -72,11 +72,13 @@ pub fn stat(file: File) -> Promise(Result(Stat, FileError))
 /// ```gleam
 /// file.new("/tmp/my/file.txt")
 /// |> file.exists
-/// |> should.be_true
+/// |> promise.map(should.be_ok)
+/// |> promise.map(should.be_true)
 ///
 /// file.new("/tmp/my/file/which/does/not/exist.txt")
 /// |> file.exists
-/// |> should.be_false
+/// |> promise.map(should.be_ok)
+/// |> promise.map(should.be_false)
 /// ```
 /// /// ```gleam
 @external(javascript, "./file.ffi.mjs", "exists")
@@ -91,7 +93,7 @@ pub fn exists(file: File) -> Promise(Result(Bool, FileError))
 ///
 /// file.new("/tmp/my/file/which/does/not/exist.txt")
 /// |> file.exists
-/// |> should.equal("text/plain;charset=utf-8")
+/// |> promise.map(should.equal(_, "text/plain;charset=utf-8"))
 /// ```
 @external(javascript, "./file.ffi.mjs", "mime")
 pub fn mime_type(file: File) -> String

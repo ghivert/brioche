@@ -1,6 +1,7 @@
 [tools]
-bun = "1.2.19"
+bun = "1"
 gleam = "1.12.0"
+node = "24"
 
 [env]
 PGHOST = "localhost"
